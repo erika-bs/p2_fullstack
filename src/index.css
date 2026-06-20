@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta de cores customizadas */
+  --color-base-950: #0F1013;
+  --color-base-900: #15161A;
+  --color-base-800: #1D1F26;
+  --color-base-700: #272A33;
+  --color-base-600: #383B47;
+  --color-base-500: #565A68;
+
+  --color-ink-100: #EDEEF0;
+  --color-ink-300: #B8BAC2;
+  --color-ink-500: #8B8E98;
+
+  --color-copper-400: #F0A06A;
+  --color-copper-500: #E8884A;
+  --color-copper-600: #C96E36;
+
+  --color-moss-400: #9BB37C;
+  --color-moss-500: #7C9A5C;
+
+  --color-brick-400: #D87A63;
+  --color-brick-500: #C2543C;
+
+  --color-denim-400: #7C9AC2;
+  --color-denim-500: #5C7FA8;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+}
+
+html {
+  background-color: var(--color-base-950);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-base-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-base-700);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-base-600);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

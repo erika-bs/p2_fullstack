@@ -1,0 +1,53 @@
+services:
+
+  frontend:
+    build:
+      context: .
+      args:
+        VITE_API_URL: http://localhost:3000
+    platform: linux/amd64
+    container_name: frontend_fullstack
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ../tarefa_04_full_stack
+    platform: linux/amd64
+    container_name: api_fullstack
+    ports:
+      - "3000:3000"
+    env_file:
+      - ../tarefa_04_full_stack/.env
+    depends_on:
+      - mongodb
+      - mysql
+    restart: on-failure
+
+  mongodb:
+    image: mongo:7
+    platform: linux/amd64
+    container_name: mongo_fullstack
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  mysql:
+    image: mysql:8
+    platform: linux/amd64
+    container_name: mysql_fullstack
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: auth_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mongo_data:
+  mysql_data:
