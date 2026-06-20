@@ -88,8 +88,8 @@ export default function MarcasRoupa() {
             <Alert type="success" message={sucesso} onClose={() => setSucesso('')} />
             <Alert type="error" message={erro} onClose={() => setErro('')} />
 
-            <div className="flex items-center gap-3 mb-4">
-                <div className="relative flex-1 max-w-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+                <div className="relative flex-1 sm:max-w-xs">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-500">
                         <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
                     </svg>
@@ -102,7 +102,7 @@ export default function MarcasRoupa() {
                 </div>
                 <button
                     onClick={abrirCriar}
-                    className="ml-auto bg-denim-500 hover:bg-denim-400 active:scale-[0.98] text-base-950 px-4 py-2 rounded-md text-sm font-display font-semibold transition-all whitespace-nowrap"
+                    className="sm:ml-auto bg-denim-500 hover:bg-denim-400 active:scale-[0.98] text-base-950 px-4 py-2 rounded-md text-sm font-display font-semibold transition-all whitespace-nowrap"
                 >
                     + Nova marca
                 </button>
@@ -120,32 +120,32 @@ export default function MarcasRoupa() {
                     </p>
                 </div>
             ) : (
-                <div className="border border-base-700 rounded-lg overflow-hidden">
-                    <table className="w-full text-sm">
+                <div className="border border-base-700 rounded-lg overflow-x-auto">
+                    <table className="w-full text-xs sm:text-sm">
                         <thead>
                             <tr className="bg-base-800 text-left text-ink-500 text-xs uppercase tracking-wide font-mono">
-                                <th className="px-4 py-3 font-medium">Nome</th>
-                                <th className="px-4 py-3 font-medium">País de origem</th>
-                                <th className="px-4 py-3 font-medium">Segmento</th>
-                                <th className="px-4 py-3 font-medium text-right">Ações</th>
+                                <th className="px-2 sm:px-4 py-3 font-medium">Nome</th>
+                                <th className="px-2 sm:px-4 py-3 font-medium">País de origem</th>
+                                <th className="px-2 sm:px-4 py-3 font-medium">Segmento</th>
+                                <th className="px-2 sm:px-4 py-3 font-medium text-right">Ações</th>
                             </tr>
                         </thead>
                         <tbody>
                             {marcasFiltradas.map((marca) => (
                                 <tr key={marca._id} className="border-t border-base-700 hover:bg-base-800/60 transition-colors">
-                                    <td className="px-4 py-3 text-ink-100 font-medium">{marca.nome}</td>
-                                    <td className="px-4 py-3 text-ink-300">{marca.pais_origem}</td>
-                                    <td className="px-4 py-3 text-ink-300">{marca.segmento}</td>
-                                    <td className="px-4 py-3 text-right">
+                                    <td className="px-2 sm:px-4 py-3 text-ink-100 font-medium">{marca.nome}</td>
+                                    <td className="px-2 sm:px-4 py-3 text-ink-300">{marca.pais_origem}</td>
+                                    <td className="px-2 sm:px-4 py-3 text-ink-300">{marca.segmento}</td>
+                                    <td className="px-2 sm:px-4 py-3 text-right">
                                         <button
                                             onClick={() => abrirEditar(marca)}
-                                            className="text-xs text-ink-300 hover:text-denim-400 px-2 py-1 font-medium transition-colors"
+                                            className="text-xs text-ink-300 hover:text-denim-400 px-1 sm:px-2 py-1 font-medium transition-colors"
                                         >
                                             Editar
                                         </button>
                                         <button
                                             onClick={() => setExcluindoId(marca._id)}
-                                            className="text-xs text-ink-300 hover:text-brick-400 px-2 py-1 font-medium transition-colors"
+                                            className="text-xs text-ink-300 hover:text-brick-400 px-1 sm:px-2 py-1 font-medium transition-colors"
                                         >
                                             Excluir
                                         </button>

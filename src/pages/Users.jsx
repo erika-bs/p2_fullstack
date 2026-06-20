@@ -89,8 +89,8 @@ export default function Users() {
             <Alert type="success" message={sucesso} onClose={() => setSucesso('')} />
             <Alert type="error" message={erro} onClose={() => setErro('')} />
 
-            <div className="flex items-center gap-3 mb-4">
-                <div className="relative flex-1 max-w-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+                <div className="relative flex-1 sm:max-w-xs">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-500">
                         <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
                     </svg>
@@ -103,7 +103,7 @@ export default function Users() {
                 </div>
                 <button
                     onClick={abrirCriar}
-                    className="ml-auto bg-copper-500 hover:bg-copper-400 active:scale-[0.98] text-base-950 px-4 py-2 rounded-md text-sm font-display font-semibold transition-all whitespace-nowrap"
+                    className="sm:ml-auto bg-copper-500 hover:bg-copper-400 active:scale-[0.98] text-base-950 px-4 py-2 rounded-md text-sm font-display font-semibold transition-all whitespace-nowrap"
                 >
                     + Novo usuário
                 </button>
