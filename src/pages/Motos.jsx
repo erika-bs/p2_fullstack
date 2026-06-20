@@ -19,8 +19,8 @@ export default function Motos() {
     const [excluindoId, setExcluindoId] = useState(null);
 
     async function carregarMotos() {
-        setCarregando(true);
         try {
+            setCarregando(true);
             const data = await motoService.getAll();
             setMotos(data);
         } catch {
@@ -31,7 +31,17 @@ export default function Motos() {
     }
 
     useEffect(() => {
-        carregarMotos();
+        (async () => {
+            try {
+                setCarregando(true);
+                const data = await motoService.getAll();
+                setMotos(data);
+            } catch {
+                setErro('Erro ao carregar motos');
+            } finally {
+                setCarregando(false);
+            }
+        })();
     }, []);
 
     function abrirCriar() {

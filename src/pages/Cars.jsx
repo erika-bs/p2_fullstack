@@ -19,8 +19,8 @@ export default function Cars() {
     const [excluindoId, setExcluindoId] = useState(null);
 
     async function carregarCars() {
-        setCarregando(true);
         try {
+            setCarregando(true);
             const data = await carService.getAll();
             setCars(data);
         } catch {
@@ -31,7 +31,17 @@ export default function Cars() {
     }
 
     useEffect(() => {
-        carregarCars();
+        (async () => {
+            try {
+                setCarregando(true);
+                const data = await carService.getAll();
+                setCars(data);
+            } catch {
+                setErro('Erro ao carregar carros');
+            } finally {
+                setCarregando(false);
+            }
+        })();
     }, []);
 
     function abrirCriar() {

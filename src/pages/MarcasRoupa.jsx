@@ -19,8 +19,8 @@ export default function MarcasRoupa() {
     const [excluindoId, setExcluindoId] = useState(null);
 
     async function carregarMarcas() {
-        setCarregando(true);
         try {
+            setCarregando(true);
             const data = await marcaRoupaService.getAll();
             setMarcas(data);
         } catch {
@@ -31,7 +31,17 @@ export default function MarcasRoupa() {
     }
 
     useEffect(() => {
-        carregarMarcas();
+        (async () => {
+            try {
+                setCarregando(true);
+                const data = await marcaRoupaService.getAll();
+                setMarcas(data);
+            } catch {
+                setErro('Erro ao carregar marcas de roupa');
+            } finally {
+                setCarregando(false);
+            }
+        })();
     }, []);
 
     function abrirCriar() {

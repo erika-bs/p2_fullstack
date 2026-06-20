@@ -20,8 +20,8 @@ export default function Users() {
     const [excluindoId, setExcluindoId] = useState(null);
 
     async function carregarUsers() {
-        setCarregando(true);
         try {
+            setCarregando(true);
             const data = await userService.getAll();
             setUsers(data);
         } catch {
@@ -32,7 +32,17 @@ export default function Users() {
     }
 
     useEffect(() => {
-        carregarUsers();
+        (async () => {
+            try {
+                setCarregando(true);
+                const data = await userService.getAll();
+                setUsers(data);
+            } catch {
+                setErro('Erro ao carregar usuários');
+            } finally {
+                setCarregando(false);
+            }
+        })();
     }, []);
 
     function abrirCriar() {
